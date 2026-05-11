@@ -1,0 +1,24 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------< com.childcare:voice-interaction >-------------------
+[INFO] Building 小智伴 · 智能语音答疑系统 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:3.1.5:run (default-cli) > test-compile @ voice-interaction >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ voice-interaction ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.576 s
+[INFO] Finished at: 2026-05-08T20:40:03+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-resources-plugin:3.3.1:resources (default-resources) on project voice-interaction: filtering E:\乱七八糟\大四\杨潇林三大件\毕设\backend\voice-interaction\src\main\resources\application-profiles.yml to E:\乱七八糟\大四\杨潇林三大件\毕设\backend\voice-interaction\target\classes\application-profiles.yml failed with FileNotFoundException: E:\乱七八糟\大四\杨潇林三大件\毕设\backend\voice-interaction\target\classes\application-profiles.yml (拒绝访问。) -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException

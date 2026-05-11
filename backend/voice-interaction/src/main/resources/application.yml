@@ -1,0 +1,75 @@
+spring:
+  application:
+    name: voice-interaction
+
+  # 数据库配置
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/voice_assistant?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: "1937002022yY"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # JPA配置
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  # 文件上传配置
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# 服务器配置
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+# 日志配置
+logging:
+  level:
+    com.childcare.voice: DEBUG
+    org.springframework.web: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+# API文档配置
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+
+# 讯飞开放平台配置（可由环境变量覆盖）
+xfyun:
+  app-id: ${XFYUN_APP_ID:6de93bb1}
+  api-key: ${XFYUN_API_KEY:1c29ae4de7fda5d1934d284cb8119a9d}
+  api-secret: ${XFYUN_API_SECRET:ZWZkMjI0OGZhOTI0OWRjOGQ4ZDZkZGEy}
+  spark-knowledge:
+    app-id: ${XFYUN_SPARK_APP_ID:${XFYUN_APP_ID:6de93bb1}}
+    api-secret: ${XFYUN_SPARK_API_SECRET:${XFYUN_API_SECRET:ZWZkMjI0OGZhOTI0OWRjOGQ4ZDZkZGEy}}
+    http-host: ${XFYUN_SPARK_HTTP_HOST:https://chatdoc.xfyun.cn}
+    ws-host: ${XFYUN_SPARK_WS_HOST:wss://chatdoc.xfyun.cn}
+
+app:
+  textrank:
+    enabled: ${TEXTRANK_ENABLED:true}
+    # 建议配置为 TextRank4ZH 专用虚拟环境，如: E:/path/to/textrank-venv/Scripts/python.exe
+    python-path: ${TEXTRANK_PYTHON_PATH:}
+    # 可配置为绝对路径，默认按项目根目录下 TextRank4ZH-master 解析
+    project-dir: ${TEXTRANK_PROJECT_DIR:TextRank4ZH-master}
+    # 可配置为绝对路径，默认按项目根目录下该相对路径解析
+    script-path: ${TEXTRANK_SCRIPT_PATH:backend/voice-interaction/src/main/resources/textrank_keywords.py}
+    topk: ${TEXTRANK_TOPK:8}
+  voice-text:
+    storage-dir: ${VOICE_TEXT_STORAGE_DIR:uploads/voice-text}
+    snapshot-file: ${VOICE_TEXT_SNAPSHOT_FILE:textrank_verify.txt}
+    # 默认关闭占位文本入库；当识别文本为空时直接返回错误，避免污染数据库
+    allow-placeholder: ${VOICE_TEXT_ALLOW_PLACEHOLDER:false}
